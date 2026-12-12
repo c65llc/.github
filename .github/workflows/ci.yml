@@ -27,7 +27,7 @@ jobs:
           python3 - <<'PYTHON'
           from pathlib import Path
           import subprocess
-          files = subprocess.check_output(['git', 'ls-files', '-z', '*.md']).decode().split('\0')
+          files = subprocess.check_output(['git', 'ls-files', '-z', '*.md']).decode().split(chr(0))
           documents = [Path(name) for name in files if name]
           if not documents:
               raise SystemExit('No Markdown documents found; add the repository documentation.')
